@@ -1,0 +1,379 @@
+// EJERCICIO 1
+
+function hayBolitas_EnCeldaAl_(color, direccion){
+    /*
+    PROPOSITO: Indica si hay bolitas de color **color** hacia la celda lindante 
+    a la direccion **direccion*. Sí no hay una celda lindante, hace BOOM.
+    
+    PRECONDICIONES: no se
+    
+    PARAMETROS:
+        **color : Color - Indica el color a sensar.
+        **direccion: Direccion - indica la direccion a mover.
+    
+    TIPO: Booleano.
+    */
+    if(not puedeMover(direccion)){
+        BOOM ("No hay celda pedazo de gato")
+    }
+    else {
+        Mover(direccion)
+    }
+    return(hayBolitas(color))
+}
+
+---------------------------------------------------------------------------------------------------------
+
+// EJERCICIO 2
+
+function hayBolitas_Al_(colorAMirar, direccionAMover){
+    /*
+    PROPOSITO: Indica si hay bolitas del color **color* hacia la direccion **direccion**.
+    
+    PRECONDICIONES: Ninguna.
+    
+    PARAMETROS:
+        **colorAMirar : Color - Indica el color a sensar.
+        **direccionAMover: Direccion - indica la direccion a mover.
+    
+    TIPO: Booleano.
+    */
+    return( puedeMover(direccionAMover) && hayBolitas(colorAMirar) )
+}
+
+---------------------------------------------------------------------------------------------------------
+
+// EJERCICIO 3
+
+function hayBolitas_EnElBorde_(color, direccion){
+    /*
+    PROPOSITO: Indica hay bolitas de un color dado hacia el borde de la direccion **direccion**
+    
+    PRECONDICIONES: Ninguna.
+    
+    PARAMETROS:
+        **color : Color - Indica el color a sensar.
+        **direccion: Direccion - indica la direccion del borde a mover.
+    
+    TIPO: Booleano.
+    */
+    IrAlBorde(direccion)
+    return(hayBolitas(color))
+}
+
+---------------------------------------------------------------------------------------------------------
+
+// EJERCICIO 4
+
+function hayBolitas_Hacia_(color, direccion){
+    /*
+    PROPOSITO: Indica si en alguna de las celdas hacia la dirección dada 
+    (sin incluir la celda actual) hay bolitas del color dado.
+    
+    PRECONDICIONES: tiene que haber al menos una celda lindante hacia la 
+    direccion **direccion**.
+    
+    PARAMETROS:
+        **color : Color - Indica el color a sensar.
+        **direccion: Direccion - indica la direccion a mover.
+    
+    TIPO: Booleano.
+    */
+    Mover(direccion)
+    return( hayBolitas(color))
+}
+
+---------------------------------------------------------------------------------------------------------
+
+// EJERCICIO 5
+
+function hayCeldaVacíaHacia_(direccion){
+    /*
+    PROPOSITO: indica si en alguna de las celdas hacia la dirección dada
+    hay una que esté vacía.
+    
+    PRECONDICIONES: Tiene que haber al menos una celda lindate hacia la 
+    direccion **direcion**.
+    No se incluye la celda actual.
+    
+    PARAMETROS:
+        **direccion: Direccion - Indica la direccion a mover.
+    
+    TIPO: Booleano.
+    */
+    Mover(direccion)
+    return(not hayColoresAca())
+}
+
+function hayColoresAca(){
+    /*
+    PROPOSITO: Indica si hay al menos un color en la celda actual.
+    
+    PRECONDICIONES: Ninguna.
+    
+    TIPO: Booleano.
+    */
+    return(hayBolitas(Negro) || 
+    hayBolitas(Verde) || 
+    hayBolitas(Azul) ||
+    hayBolitas(Rojo)
+    )
+}
+
+
+---------------------------------------------------------------------------------------------------------
+
+// EJERCICIO 6
+
+function hayAlgunaBolita_(color){
+    /*
+    PROPOSITO: Indica si en alguna de las celdas del tablero existe una bolita del
+    color dado.
+    
+    PRECONDICIONES: Ninguna.
+    
+    PARAMETROS:
+        **color: Color - Indica el color de la bolita en el tablero.
+    
+    TIPO: Booleano.
+    */
+    IrALaPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while ( haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte) && not hayBolitas(color)){
+        MoverALaSiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    }
+    return(hayBolitas(color))
+}
+
+procedure IrALaPrimeraCeldaEnUnRecorridoAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito: Mover el cabezal hacia los opuestos de **dirPrincipal** y 
+    **dirSecundaria**
+    
+    Precondición: **dirPrincipal** y **dirSecundaria** no pueden ser
+    opuestos ni iguales.
+    
+    Parámetros:
+        *dirPrincipal - Dirección: Indica la dirección principal
+        del recorrido.
+        *dirSecundaria - Dirección: Indica la dirección secundaria
+        del recorrido.
+    */
+    IrAlBorde(opuesto(dirPrincipal))
+    IrAlBorde(opuesto(dirSecundaria))
+}
+
+function haySiguienteCeldaEnUnRecorridoAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    Propósito: Indica si el cabezal se puede mover en un recorrido hacia
+    **dirPrincipal** y **dirSecundaria**
+   
+    Precondición: **dirPrincipal** y **dirSecundaria** no pueden ser opuestos ni iguales.
+    
+    Parámetros:
+        *dirPrincipal - Dirección: Indica la dirección principal del recorrido. 
+        *dirSecundaria - Dirección: Indica la dirección secundaria
+        del recorrido.
+    Tipo: Booleano
+    */
+    return(
+        (puedeMover(dirPrincipal)) || (puedeMover(dirSecundaria))
+        )
+}
+
+procedure MoverALaSiguienteCeldaEnUnRecorridoAl_Y_(dirPrincipal, dirSecundaria){
+    /*
+    PROPOSITO: Mueve el cabezal a la siguiente celda en un recorrido al  **dirPrincipal** 
+    y **dirSecundaria**.
+    
+    PRECONDICIONES: **dirPrincipal** y **dirSecundaria** no pueden ser opuestos ni 
+    iguales.
+    
+    PARAMETROS:
+        *dirPrincipal - Dirección: Indica la dirección principal del recorrido.
+        *dirSecundaria - Dirección: Indica la dirección secundaria del recorrido.
+    */
+    if(puedeMover(dirPrincipal)){
+        Mover(dirPrincipal)
+    }
+    else {
+        IrAlBorde(opuesto(dirPrincipal))
+        Mover(dirSecundaria)
+    }
+}
+
+
+---------------------------------------------------------------------------------------------------------
+
+// EJERCICIO 7
+
+function hayAlgunaCeldaVacía(){
+    /*
+    PROPOSITO: Indica si alguna de las celdas del tablero está vacía.
+    
+    PRECONDICIONES: Ninguna.
+    
+    TIPO: Booleano.
+    */
+    IrALaPrimeraCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    while ( haySiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte) && hayColoresAca()){
+        MoverALaSiguienteCeldaEnUnRecorridoAl_Y_(Este, Norte)
+    }
+    return(not hayColoresAca() )
+}
+
+
+---------------------------------------------------------------------------------------------------------
+
+// EJERCICIO 8 VARIABLES
+
+procedure CopiarCeldaAl_(direccion){
+    /*
+    PROPOSITO: copia los contenidos de la celda actual a la celda lindante en la
+    dirección dada. Elimina los contenidos donde se copia la celda actual.
+    El cabezal queda hacia la direccion donde se copió los contenidos.
+    
+    PRECONDICIONES: Ninguna
+    
+    PARAMETROS:
+        **direccion: Direccion - Indica la direccion a colocar los contenidos copiados.
+    */
+    colorBolita := minColor() 
+    
+    while ( colorBolita /= maxColor()) {
+        numeroBolitas := nroBolitas(colorBolita) 
+        
+        Mover(direccion)
+        Poner_DeColor_(numeroBolitas, colorBolita)
+        Mover(opuesto(direccion))
+        colorBolita := siguiente(colorBolita)
+    }
+    numeroBolitas := nroBolitas(colorBolita)
+    Mover(direccion)
+    Poner_DeColor_(numeroBolitas,colorBolita)
+    
+    Mover(opuesto(direccion))
+    VaciarCelda()
+    Mover(direccion)
+}
+
+program{
+    CopiarCeldaAl_(Norte)
+}
+
+procedure Poner_DeColor_(cantidad, color){
+    /*
+    PROPOSITO: Pone una cantidad dada de bolitas de color *color* en la
+    celda actual.
+    
+    PRECONDICIONES: Ninguna.
+    */
+    repeat(cantidad){
+        Poner(color)
+    }
+}
+
+procedure Sacar_DeColor_(cantidadASacar, colorASacar){
+    /*
+    PROPOSITO: Saca una cantidad dada de bolitas de color *colorASacar* en la
+    celda actual.
+    
+    PRECONDICIONES: Ninguna,
+    */
+    repeat(cantidadASacar){
+        Sacar(colorASacar)
+    }
+}
+
+procedure SacarTodasLasDeColor_(colorASacar){
+    /*
+    PROPOSITO: Saca todas las bolitas de color *colorASacar* en la celda actual.
+    
+    PRECONDICIONES: Ninguna.
+    */
+    Sacar_DeColor_(nroBolitas(colorASacar), colorASacar)
+}
+
+procedure VaciarCelda(){
+    /*
+    PROPOSITO: Quita todos los contenidos que se encuentran en la celda actual.
+    
+    PRECONDICIONES: Ninguna.
+    */
+    SacarTodasLasDeColor_(Verde)
+    SacarTodasLasDeColor_(Rojo)
+    SacarTodasLasDeColor_(Azul)
+    SacarTodasLasDeColor_(Negro)
+}
+
+---------------------------------------------------------------------------------------------------------
+
+/*  EJERCICIO 9 VARIABLES
+
+    Escribir el procedimiento CopiarOrigenEnEsquinas que copia en cada esquina los contenidos
+    que hay en la celda actual (las 4 esquinas deben terminar con exactamente las mismas bolitas 
+    de cada color que había en la celda donde estaba originalmente el cabezal en el tablero inicial.
+    La posición final del cabezal no es relevante).
+*/
+
+procedure CopiarOrigenEnEsquinas(){
+    /*
+    PROPOSITO: Copia en cada esquina los contenidos que hay en la celda actual. El cabezal
+    queda en la ultima direccion a donde se movió.
+    
+    PRECONDICIONES: Las 4 esquinas deben terminar con exactamente las mismas bolitas 
+    de cada color que había en la celda donde estaba originalmente el cabezal en el 
+    tablero inicial.
+    */
+    CopiarCeldaEnUnaEsquinaHaciaUnaDireccionAl_YAl_(Sur, Oeste)
+    CopiarCeldaEnUnaEsquinaHaciaUnaDireccionAl_YAl_(Norte, Oeste)
+    CopiarCeldaEnUnaEsquinaHaciaUnaDireccionAl_YAl_(Norte, Este)
+    CopiarCeldaEnUnaEsquinaHaciaUnaDireccionAl_YAl_(Sur, Este)
+}
+
+
+procedure CopiarCeldaEnUnaEsquinaHaciaUnaDireccionAl_YAl_(direccionPrincipal, direccionSecundaria){
+    /*
+    PROPOSITO: Coloca los contenidos de la celda inicial y pone sus contenidos en las 4 esquinas
+    del tablero. El cabezal queda en la ultima celda donde se copio.
+    
+    PRECONDICIONES: Ninguna
+    
+    PARAMETROS:
+        **direccionPrincipal: Direccion - Indica la primera direccion a dejar el cabezal.
+        **direccionSecundaria: Direccion - Indica la segunda direccion a dejar el cabezal.
+    */
+    cantidadBolitasAzules := nroBolitas(Azul)
+    cantidadBolitasNegros := nroBolitas(Negro)
+    cantidadBolitasRojas := nroBolitas(Rojo)
+    cantidadBolitasVerdes := nroBolitas(Verde)
+    
+    IrHaciaUnaEsquinaAl_YAl_(direccionPrincipal, direccionSecundaria)
+    
+    Poner_DeColor_(cantidadBolitasAzules, Azul)
+    Poner_DeColor_(cantidadBolitasNegros, Negro)
+    Poner_DeColor_(cantidadBolitasRojas, Rojo)
+    Poner_DeColor_(cantidadBolitasVerdes, Verde)
+}
+
+procedure IrHaciaUnaEsquinaAl_YAl_(primeraDir, segundaDir){
+    /*
+    PROPOSITO: Deja el cabezal en una esquina hacia 2 direcciones dadas.
+    
+    PRECONDICIONES: Ninguna.
+    
+    PARAMETROS:
+        **primeraDir: Direccion - Indica la primera direccion del borde a mover.
+        **segundaDir: Direccion - Indica la segunda direccion del borde a mover.
+    */
+    IrAlBorde(primeraDir)
+    IrAlBorde(segundaDir)
+}
+
+
+
+
+
+
+
+
+
